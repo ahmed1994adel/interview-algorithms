@@ -133,4 +133,94 @@ public class Algorithms {
         log.info("sum: "+sum);
 
     }
+    public int solution(int[] A, int X) {
+        int N = A.length;
+        if (N == 0) {
+            return -1;
+        }
+        int l = 0;
+        int r = N - 1;
+        while (l < r) {
+            int m = (l + r) / 2;
+            if (A[m] > X) {
+                r = m - 1;
+            } else {
+                l = m;
+            }
+        }
+
+        if (A[l] == X) {
+            return l;
+        }
+        return -1;
+    }
+
+    public int solution(String[] E) {
+        // write your code in Java SE 8
+        int[] nums = new int[E.length];
+        int i =0;
+
+        for (String e : E) {
+            nums[i] = Integer.parseInt(e);
+            i++;
+
+        }
+        final double BASE_VALUE = ((double) Integer.MIN_VALUE) - 1;
+        double firstMax = BASE_VALUE;
+        double secMax = BASE_VALUE;
+        double thirdMax = BASE_VALUE;
+        for (int num : nums) {
+            if (num > firstMax) {
+                thirdMax = secMax;
+                secMax = firstMax;
+                firstMax = num;
+            }
+            else if (num > secMax && num < firstMax) {
+                thirdMax = secMax;
+                secMax = num;
+            }
+            else if (num > thirdMax && num < firstMax && num < secMax) {
+                thirdMax = num;
+            }
+        }
+        return thirdMax == BASE_VALUE ? (int) firstMax : (int) thirdMax;
+
+    }
+
+    public static int filledOrders(List<Integer> order, int k) {
+        // Write your code here
+        int count=0;
+        Collections.sort(order);
+
+        for(int i=0;i<order.size();i++){
+
+            if(order.get(i)<=k){
+                count++;
+                k=k-order.get(i);
+            }
+
+
+        }
+        return count;
+
+    }
+
+    public static long nearlySimilarRectangles(List<List<Long>> sides) {
+        // Write your code here
+        long res = 0;
+        for(int i = 0; i < sides.size(); i++)
+        {
+            for(int j = i + 1; j < sides.size(); j++)
+            {
+
+                if (sides.get(i).get(0) * sides.get(j).get(1) ==
+                        sides.get(i).get(1) * sides.get(j).get(0))
+                {
+                    res++;
+                }
+            }
+        }
+        return res;
+
+    }
 }
