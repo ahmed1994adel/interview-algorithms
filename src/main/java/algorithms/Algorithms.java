@@ -223,4 +223,62 @@ public class Algorithms {
         return res;
 
     }
+
+    /*
+     * Complete the 'minOperations' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts following parameters:
+     *  1. INTEGER_ARRAY arr
+     *  2. INTEGER threshold
+     *  3. INTEGER d
+     */
+
+    public static int minOperations(List<Integer> arr, int threshold, int d) {
+        // Write your code here
+        int MAX = 100000;
+        int n = arr.size();
+
+        Vector<Integer> []v = new Vector[MAX];
+        for(int i = 0; i < v.length; i++){
+            v[i] = new Vector<Integer>();
+        }
+
+        for(int i = 0; i < n; i++)
+        {
+            int cnt = 0;
+            v[arr.get(i)].add(0);
+            while (arr.get(i) > 0)
+            {
+                arr.set(i ,arr.get(i)/d);
+                cnt++;
+                v[arr.get(i)].add(cnt);
+            }
+        }
+
+        int ans = Integer.MAX_VALUE;
+
+        for(int i = 0; i < MAX; i++)
+        {
+            if (v[i].size() >= threshold)
+            {
+                int move = 0;
+                Collections.sort(v[i]);
+                for(int j = 0; j < threshold; j++)
+                {
+                    move += v[i].get(j);
+                }
+                ans = Math.min(ans, move);
+            }
+        }
+
+        return ans;
+
+
+
+
+
+    }
+
+
 }
