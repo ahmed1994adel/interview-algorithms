@@ -1,6 +1,7 @@
 package com.example.pixelogicinterview;
 
 import algorithms.Algorithms;
+import algorithms.oop.Parent;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -24,6 +25,14 @@ public class PixeLogicInterviewApplication {
         algorithms.findBigestTwoNumbers(list);
         algorithms.compressCahr("aabbaa");
         algorithms.sum();
+
+        //widding
+        Parent p = new Parent();
+
+        //narrowing
+        Parent p1 = p;
+
+
 
         SpringApplication.run(PixeLogicInterviewApplication.class, args);
     }

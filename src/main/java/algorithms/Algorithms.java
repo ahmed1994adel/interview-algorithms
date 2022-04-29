@@ -17,7 +17,7 @@ public class Algorithms {
             Integer count = 0;
             Integer index = 0;
             for(int i=j;i<cArray.length-1;i++){
-                int last = i;
+                //int last = i;
                 if(cArray[j] == cArray[i]){
                     count ++;
                     index=i;
