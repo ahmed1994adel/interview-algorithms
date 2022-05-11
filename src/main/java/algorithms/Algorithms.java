@@ -464,6 +464,8 @@ public class Algorithms {
     }
 
     public static boolean hasPairWithSum(int[] intArray, int sum) {
+
+        //Google Example
         HashSet<Integer> mySet = new HashSet<Integer>();
         for(int x:intArray){
             if (mySet.contains(x)) {
@@ -868,6 +870,36 @@ public class Algorithms {
             }
         }
         return output;
+    }
+
+    public void reverse(){
+
+        String word= "ahmeddfsa_tt";
+        System.out.println("input: "+word);
+
+        char[] charArray = word.toCharArray();
+        int length = charArray.length - 1;
+        int i = 0;
+        while (i < length) {
+            if (!Character.isAlphabetic(charArray[i])){
+                i++;
+
+            }
+            else if (!Character.isAlphabetic(charArray[length])){
+                length--;
+
+            }
+            else {
+                char tmp = charArray[i];
+                charArray[i] = charArray[length];
+                charArray[length] = tmp;
+                i++;
+                length--;
+            }
+        }
+        String output= String.valueOf(charArray);
+        System.out.println("output: "+output);
+
     }
 
 }
