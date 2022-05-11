@@ -22,15 +22,15 @@ public class PixeLogicInterviewApplication {
         list.add(30);
         list.add(70);
         list.add(90);
-        algorithms.findBigestTwoNumbers(list);
-        algorithms.compressCahr("aabbaa");
-        algorithms.sum();
+        //algorithms.findBigestTwoNumbers(list);
+        algorithms.compressCahr("aaccbbaa");
+        //algorithms.sum();
 
         //widding
-        Parent p = new Parent();
+        //Parent p = new Parent();
 
         //narrowing
-        Parent p1 = p;
+        //Parent p1 = p;
 
 
 

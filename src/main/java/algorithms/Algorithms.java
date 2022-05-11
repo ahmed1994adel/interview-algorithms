@@ -1,47 +1,53 @@
 package algorithms;
 
+import algorithms.oop.ListNode;
 import lombok.extern.slf4j.Slf4j;
+import lombok.val;
 
+import java.math.BigInteger;
 import java.util.*;
 
 @Slf4j
 public class Algorithms {
 
-    public void compressCahr(String characters){
-        String output="";
-
-        char[] cArray = characters.toCharArray();
-        char[] tempArray = new char[cArray.length];
-
-        for(int j=0;j<cArray.length;j++){
-            Integer count = 0;
-            Integer index = 0;
-            for(int i=j;i<cArray.length-1;i++){
-                //int last = i;
-                if(cArray[j] == cArray[i]){
-                    count ++;
-                    index=i;
-                    if(cArray[j] != cArray[i+1]){
-                        break;
-                    }
-                }
+    public void compressCahr(String s) {
+        String ans = "";
+        for (int i = 0 ; i < s.length(); i++) {
+            int count = 1;
+            while (i < s.length() - 1 && s.charAt(i) == s.charAt(i + 1)) {
+                count++;
+                i++;
             }
-            if(count>0){
-                tempArray[j] = cArray[j];
-                tempArray[index] = cArray[count];
+            ans += s.charAt(i);
+            if (count > 1) {
+                ans += count;
             }
-            else{
-                tempArray[j] = cArray[j];
-            }
-
         }
-
-        output = String.valueOf(tempArray);
-        log.info("input: "+characters);
-        log.info("output: "+output);
-        log.info("++++++++++++++++++++++++++++++++");
+        System.out.println("String: "+s);
+        System.out.println("compress: "+ans);
+        System.out.println("decompress: "+decompress(ans));
 
     }
+
+    public String decompress(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); ) {
+            char c = '\0';
+            for (; i < str.length() && !Character.isDigit(str.charAt(i)); ++i){
+                sb.append(c = str.charAt(i));
+            }
+            int n = 0;
+            for (; i < str.length() && Character.isDigit(str.charAt(i)); ++i){
+                n = n * 10 + str.charAt(i) - '0';
+            }
+            for (; n > 1; n--){
+                sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+
 
     public void findBigestTwoNumbers(ArrayList<Integer> list)
     {
@@ -191,6 +197,7 @@ public class Algorithms {
         // Write your code here
         int count=0;
         Collections.sort(order);
+        //Collections.sort(order, Collections.reverseOrder());
 
         for(int i=0;i<order.size();i++){
 
@@ -280,5 +287,587 @@ public class Algorithms {
 
     }
 
+    public static List<String> processLogs(List<String> logs, int threshold) {
+        // Write your code here
+        List<String> senderList = new ArrayList<>();
+        List<String> recipientList = new ArrayList<>();
+        List<String> amountList = new ArrayList<>();
+        for(String log:logs){
+            String[] splites = log.split(" ");
+            senderList.add(splites[0]);
+            recipientList.add(splites[1]);
+            amountList.add(splites[2]);
+
+        }
+
+        Map<String,Integer> map = new HashMap<>();
+        for(String x:senderList){
+            if (map.containsKey(x)) {
+                map.put(x, map.get(x) + 1);
+            } else {
+                map.put(x, 1);
+            }
+
+        }
+
+        List<Integer> list = new ArrayList<>(map.values());
+        //Collections.sort(list);
+        Collections.sort(list, Collections.reverseOrder());
+
+
+        //System.out.println("employeeByKey:"+list);
+        //System.out.println("map:"+map);
+        //System.out.println(senderList);
+        //System.out.println(recipientList);
+        //System.out.println(amountList);
+
+        List<String> output = new ArrayList<>();
+        int size = 0;
+        while(size < threshold){
+
+            Integer value = list.get(size);
+            for (Map.Entry<String, Integer> pair : map.entrySet()) {
+                if(pair.getValue() == value){
+                    output.add(pair.getKey());
+                }
+            }
+
+            size++;
+        }
+
+
+
+        return output;
+
+    }
+
+    public static int getMinimumDays(List<Integer> parcels) {
+        int days=0;
+        // Write your code here
+
+        days = recursion(parcels,days);
+
+
+        return days;
+    }
+    public static int recursion(List<Integer> parcels,int days){
+        int small = Integer.MAX_VALUE;
+        List<Integer> list = new ArrayList<>();
+        for(int i=0;i<parcels.size();i++){
+            if( ( small > parcels.get(i) ) && ( parcels.get(i) !=0 ) ){
+                small = parcels.get(i);
+            }
+        }
+        for(Integer parcel:parcels){
+            if(small <= parcel){
+                int value = parcel - small;
+                list.add(value);
+            }
+            else{
+                list.add(parcel);
+            }
+        }
+        List<Integer> sorted = new ArrayList<>(list);
+        Collections.sort(sorted);
+        if(sorted.get(sorted.size()-1) == 0){
+            days++;
+            return days;
+        }
+        else{
+            for(Integer l:list){
+                if(l>0){
+                    days++;
+                    recursion(list,days);
+                }
+            }
+        }
+        return days;
+
+    }
+
+    public static int findTotalPower(List<Integer> power) {
+        // Write your code here
+        int result = 0;
+        List<Integer> sums = new ArrayList<>();
+        for(int i=0;i<power.size();i++){
+            for(int j=i;j<power.size();j++){
+                if((i == 0 && j == 0) || (i == power.size()-1)){
+                    result += power.get(i)*power.get(j);
+                    sums.add(power.get(i)*power.get(j));
+                }
+                else{
+                    int min = 0;
+                    if(power.get(i) <= power.get(j)){
+                        min = power.get(i);
+                    }
+                    else{
+                        min = power.get(j);
+                    }
+                    int sum = power.get(i) + power.get(j);
+                    result += min*sum;
+                    sums.add(min*sum);
+
+                }
+
+            }
+        }
+
+        return result;
+
+    }
+
+//    STDIN    FUNCTION
+//-----    --------
+//        3     →  power[] size n = 3
+//            2     →  power = [2, 1, 3]
+//            1
+//            3
+
+//    Power[0,0] = min([2]) * sum([2])             = 2 * 2 = 4
+//    Power[0,1] = min([2, 1]) * sum([2, 1])       = 1 * 3 = 3
+//    Power[0,2] = min([2, 1, 3]) * sum([2, 1, 3]) = 1 * 6 = 6
+//    Power[1,1] = min([1]) * sum([1])             = 1 * 1 = 1
+//    Power[1,2] = min([1, 3]) * sum([1, 3])       = 1 * 4 = 4
+//    Power[2,2] = min([3]) * sum([3])             = 3 * 3 = 9
+//    Overall sum: 27
+
+    public static int display(int n, int[] a) {
+    {
+        int sum = 0;
+        for (int i = 0; i < n; i++)
+            sum = (int) (sum + Math.pow(a[i], i));
+            return sum;
+        }
+    }
+
+    // Function to count the number of ways
+    //Count possible combinations of pairs with adjacent elements from first N numbers
+    public int ways(int n)
+    {
+        // If there is a single number left
+        // it will form singleton
+        if (n == 1)
+        {
+            return 1;
+        }
+
+        // if there are just 2 numbers left,
+        // they will form a pair
+        if (n == 2)
+        {
+            return 2;
+        }
+        else
+        {
+            return ways(n - 1) + ways(n - 2);
+        }
+    }
+
+    public static boolean hasPairWithSum(int[] intArray, int sum) {
+        HashSet<Integer> mySet = new HashSet<Integer>();
+        for(int x:intArray){
+            if (mySet.contains(x)) {
+                return true;
+            }
+            mySet.add(sum - x);
+        }
+        return false;
+    }
+
+    public int getMaxProfit(int[] stockPrices) {
+
+        if (stockPrices.length < 2) {
+            throw new IllegalArgumentException("Getting a profit requires at least 2 prices");
+        }
+
+        // we'll greedily update minPrice and maxProfit, so we initialize
+        // them to the first price and the first possible profit
+        int minPrice = stockPrices[0];
+        int maxProfit = stockPrices[1] - stockPrices[0];
+
+        // start at the second (index 1) time
+        // we can't sell at the first time, since we must buy first,
+        // and we can't buy and sell at the same time!
+        // if we started at index 0, we'd try to buy *and* sell at time 0.
+        // this would give a profit of 0, which is a problem if our
+        // maxProfit is supposed to be *negative*--we'd return 0.
+        for (int i = 1; i < stockPrices.length; i++) {
+            int currentPrice = stockPrices[i];
+
+            // see what our profit would be if we bought at the
+            // min price and sold at the current price
+            int potentialProfit = currentPrice - minPrice;
+
+            // update maxProfit if we can do better
+            maxProfit = Math.max(maxProfit, potentialProfit);
+
+            // update minPrice so it's always
+            // the lowest price we've seen so far
+            minPrice = Math.min(minPrice, currentPrice);
+        }
+
+        return maxProfit;
+    }
+
+    // Function to return the sum of a
+    // triplet which is closest to x
+    public int sumX(int arr[], int x)
+    {
+
+        // To store the closest sum
+        int closestSum = Integer.MAX_VALUE;
+
+        // Run three nested loops each loop
+        // for each element of triplet
+        for(int i = 0; i < arr.length ; i++)
+        {
+            for(int j = i + 1; j < arr.length; j++)
+            {
+                for(int k = j + 1; k < arr.length; k++)
+                {
+
+                    // Update the closestSum
+                    if (Math.abs(x - closestSum) >
+                            Math.abs(x - (arr[i] + arr[j] + arr[k])))
+                        closestSum = (arr[i] + arr[j] + arr[k]);
+                }
+            }
+        }
+
+        // Return the closest sum found
+        return closestSum;
+    }
+
+    public int[] twoSum(int[] nums, int target) {
+
+        int[] result = new int[2];
+
+        for (int i=0;i<nums.length;i++){
+            for(int j=i+1;j<nums.length;j++){
+                if((nums[i]+nums[j])==target){
+                    result[0]=i;
+                    result[1]=j;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+
+        ListNode head = null;
+        ListNode tail = null;
+        //ListNode l3 = null;
+
+        String arr1 = "";
+        String arr2 = "";
+
+        while (l1 != null || l2 != null){
+
+            int x = (l1 != null) ? l1.val : 0;
+            int y = (l2 != null) ? l2.val : 0;
+
+            arr1 = x + arr1;
+            arr2 = y + arr2;
+
+            //l3.next = new ListNode(carry+x+y);
+            //l3 = l3.next;
+
+            if(l1 != null){
+                l1 = l1.next;
+            }
+            if(l2 != null){
+                l2 = l2.next;
+            }
+        }
+
+        BigInteger result = BigInteger.valueOf(0);
+        BigInteger num1 = BigInteger.valueOf(0);
+        BigInteger num2 = BigInteger.valueOf(0);
+
+        if(arr1.length() > 0){
+            num1 = BigInteger.valueOf(Long.parseLong(arr1));
+        }
+        if(arr2.length() > 0){
+            num2 = BigInteger.valueOf(Long.parseLong(arr2));
+        }
+
+        result = num1.add(num2);
+
+
+        System.out.println(result);
+        String value = String.valueOf(result);
+        char[] arr = value.toCharArray();
+
+
+
+        for(int i =arr.length-1;i>=0;i--){
+
+            /*if(l3 == null){
+                l3 = new ListNode(Character.getNumericValue(arr[i]));
+            }
+            else{
+
+                l3.next = new ListNode(
+                        Character.getNumericValue(arr[i+1]),
+                        new ListNode(Character.getNumericValue(arr[i]))
+                );
+
+                head = newNode;
+                tail = newNode;
+
+                // = addNode(l3,Character.getNumericValue(arr[i]));
+            }*/
+
+            ListNode newNode = new ListNode(Character.getNumericValue(arr[i]));
+
+            //Checks if the list is empty
+            if(head == null) {
+                //If list is empty, both head and tail will point to new node
+                head = newNode;
+                tail = newNode;
+            }
+            else {
+                //newNode will be added after tail such that tail's next will point to newNode
+                tail.next = newNode;
+                //newNode will become new tail of the list
+                tail = newNode;
+            }
+
+        }
+
+
+
+        return head;
+    }
+
+    public int lengthOfLongestSubstring(String s) {
+        String comp="";
+        Map<String, Integer> map = new HashMap<>();
+        for(int i=0;i<s.length();i++){
+            comp += String.valueOf(s.charAt(i));
+            for(int j=i+1;j<s.length();j++) {
+                if(map.containsKey( String.valueOf(s.charAt(j)) ) ){
+                    map.put( String.valueOf(s.charAt(j)) ,                  map.get(String.valueOf(s.charAt(j)))+1 );
+                }
+                else{
+                    map.put( String.valueOf(s.charAt(j)) , 1);
+                }
+
+
+            }
+        }
+
+        System.out.println(comp);
+        System.out.println(map.size());
+
+        return comp.length();
+
+    }
+
+    public String removeDuplicates(String s, int k) {
+
+        Map<Character,Integer> map = new HashMap<Character, Integer>();
+        char[] chars = s.toCharArray();
+
+        for(int i=0;i<s.length();i++){
+
+            if(map.containsKey( s.charAt(i) )){
+                map.put(s.charAt(i),map.get(s.charAt(i))+1);
+            }
+            else{
+                map.put(s.charAt(i),1);
+            }
+
+
+        }
+        String word="";
+
+        for(int j=0;j<chars.length;j++){
+            System.out.println(word);
+            System.out.println(map);
+            for (Map.Entry<Character, Integer> entry : map.entrySet()){
+                if(entry.getValue() >= k) {
+                    map.put(entry.getKey(),entry.getValue()-k);
+                }
+                if(chars[j] == entry.getKey()){
+                    if(entry.getValue() < k && entry.getValue() != 0 ) {
+                        word  += String.valueOf(entry.getKey());
+                        map.put(entry.getKey(),entry.getValue()-1);
+                    }
+                }
+
+            }
+        }
+
+        return word;
+    }
+
+    public boolean isPalindrome(int x) {
+
+        String word1 = String.valueOf(x);
+        char[] word = word1.toCharArray();
+        String word2 = "";
+
+        for(int i=word.length-1;i>=0;i--){
+            word2 +=word[i];
+        }
+
+        if(word1.equals(word2)){
+            return true;
+        }
+
+        return false;
+
+    }
+
+    public int romanToInt(String s) {
+        Map<Character, Integer> map = new HashMap<Character, Integer>();
+
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+
+        int total = map.get(s.charAt(s.length()-1));
+        for(int i=s.length()-2; i>=0; i--){
+            if(map.get(s.charAt(i)) < map.get(s.charAt(i+1))){
+                total -= map.get(s.charAt(i));
+            }
+            else{
+                total += map.get(s.charAt(i));
+            }
+
+        }
+
+        return total;
+
+    }
+
+    int add2digits(int n) {
+
+        if(n >=10 && n<=99){
+            char[] chars = ("" + n).toCharArray();
+            int sum = 0;
+            for(char x:chars){
+                int value =  Character.getNumericValue(x);
+                sum +=value;
+            }
+            return sum;
+
+        }
+
+        return 0;
+
+
+
+    }
+
+    String solution(String st) {
+        String output = "";
+        int len = st.length() -1;
+        while(!check(st + output )){
+            System.out.println(output);
+
+            output = output + st.charAt(len);
+            len --;
+        }
+        return st + output;
+    }
+
+    boolean check(String word){
+
+        int half =0;
+        String first ="";
+        String second ="";
+        if(word.length()%2 == 0){
+            half = word.length()/2;
+            first = word.substring(0, half);
+            second = word.substring(half);
+        }
+        else{
+            half = word.length()/2 +1;
+            first = word.substring(0, half-1);
+            second = word.substring(half);
+        }
+
+        word = first + second ;
+
+        for(int i=0;i<word.length()/2;i++){
+            if(word.charAt(i) != word.charAt(word.length()-i-1)){
+                return false;
+            }
+        }
+
+
+
+        return true;
+    }
+
+    public List<List<Integer>> combinationSum3(int k, int n) {
+
+        int sum = n;
+        int nums = k;
+        List<List<Integer>> list = new ArrayList<>();
+
+        /*
+        Input: k = 3, n = 9
+        Output: [[1,2,6],[1,3,5],[2,3,4]]
+        Explanation:
+        1 + 2 + 6 = 9
+        1 + 3 + 5 = 9
+        2 + 3 + 4 = 9
+        There are no other valid combinations.
+        */
+        if( 2 <= nums && nums<= 9 && 1 <= sum && sum<= 60 ){
+
+
+
+        }
+        return list;
+    }
+
+
+    public String longestCommonPrefix(String[] strs) {
+        //Input: strs = ["flower","flow","flight"]
+        //Output: "fl"
+        String output="";
+        int len = strs.length;
+        List<List<String>> list = new ArrayList<>();
+        for(String word:strs){
+            List<String> strings = new ArrayList<>();
+            char[] letters = word.toCharArray();
+            strings.add(word);
+            for(int i=0;i<letters.length;i++){
+                for(int j=i;j<letters.length-1;j++){
+                    String s = word.substring(i , j);
+                    if(!s.equals("")){
+                        strings.add(s);
+                    }
+
+                }
+
+            }
+            list.add(strings);
+        }
+        List<String> out = new ArrayList<>();
+
+        if(list.size() > 0){
+            out = list.get(0);
+            for(int i=1;i<list.size();i++){
+                out.retainAll(list.get(i));
+            }
+        }
+        for(String x:out){
+            if(x.length() > output.length()){
+                output =x;
+            }
+        }
+        return output;
+    }
 
 }
