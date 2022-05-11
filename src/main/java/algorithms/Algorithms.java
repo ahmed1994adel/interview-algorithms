@@ -11,6 +11,10 @@ import java.util.*;
 public class Algorithms {
 
     public void compressCahr(String s) {
+//        String: aaccbbaa
+//        compress: a2c2b2a2
+//        decompress: aaccbbaa
+
         String ans = "";
         for (int i = 0 ; i < s.length(); i++) {
             int count = 1;
