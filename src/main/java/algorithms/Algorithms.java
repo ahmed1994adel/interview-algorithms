@@ -562,111 +562,73 @@ public class Algorithms {
 
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
 
-        ListNode head = null;
-        ListNode tail = null;
-        //ListNode l3 = null;
+        //Input: l1 = [2,4,3], l2 = [5,6,4]
+        //Output: [7,0,8]
+        //Explanation: 342 + 465 = 807.
+        int sum = 0, carry = 0;
 
-        String arr1 = "";
-        String arr2 = "";
+        ListNode node = new ListNode(0);
+        ListNode head = node;
 
-        while (l1 != null || l2 != null){
-
-            int x = (l1 != null) ? l1.val : 0;
-            int y = (l2 != null) ? l2.val : 0;
-
-            arr1 = x + arr1;
-            arr2 = y + arr2;
-
-            //l3.next = new ListNode(carry+x+y);
-            //l3 = l3.next;
-
-            if(l1 != null){
-                l1 = l1.next;
-            }
-            if(l2 != null){
-                l2 = l2.next;
-            }
+        while(l1 != null || l2 != null)
+        {
+            sum = carry;
+            int l1_val = (l1 != null) ? l1.val:0;
+            int l2_val = (l2 != null) ? l2.val:0;
+            sum += l1_val + l2_val;
+            if(l1 != null) l1 = l1.next;
+            if(l2 != null) l2 = l2.next;
+            carry = sum / 10;
+            sum  = sum % 10;
+            node.next = new ListNode(sum);
+            node = node.next;
         }
 
-        BigInteger result = BigInteger.valueOf(0);
-        BigInteger num1 = BigInteger.valueOf(0);
-        BigInteger num2 = BigInteger.valueOf(0);
-
-        if(arr1.length() > 0){
-            num1 = BigInteger.valueOf(Long.parseLong(arr1));
-        }
-        if(arr2.length() > 0){
-            num2 = BigInteger.valueOf(Long.parseLong(arr2));
+        if(carry > 0)
+        {
+            node.next = new ListNode(carry);
         }
 
-        result = num1.add(num2);
-
-
-        System.out.println(result);
-        String value = String.valueOf(result);
-        char[] arr = value.toCharArray();
-
-
-
-        for(int i =arr.length-1;i>=0;i--){
-
-            /*if(l3 == null){
-                l3 = new ListNode(Character.getNumericValue(arr[i]));
-            }
-            else{
-
-                l3.next = new ListNode(
-                        Character.getNumericValue(arr[i+1]),
-                        new ListNode(Character.getNumericValue(arr[i]))
-                );
-
-                head = newNode;
-                tail = newNode;
-
-                // = addNode(l3,Character.getNumericValue(arr[i]));
-            }*/
-
-            ListNode newNode = new ListNode(Character.getNumericValue(arr[i]));
-
-            //Checks if the list is empty
-            if(head == null) {
-                //If list is empty, both head and tail will point to new node
-                head = newNode;
-                tail = newNode;
-            }
-            else {
-                //newNode will be added after tail such that tail's next will point to newNode
-                tail.next = newNode;
-                //newNode will become new tail of the list
-                tail = newNode;
-            }
-
-        }
-
-
-
-        return head;
+        return head.next;
     }
 
     public int lengthOfLongestSubstring(String s) {
+
+        //Input: s = "abcabcbb"
+        //Output: 3
+        //Explanation: The answer is "abc", with the length of 3.
+
         String comp="";
         Map<String, Integer> map = new HashMap<>();
         for(int i=0;i<s.length();i++){
-            comp += String.valueOf(s.charAt(i));
-            for(int j=i+1;j<s.length();j++) {
-                if(map.containsKey( String.valueOf(s.charAt(j)) ) ){
-                    map.put( String.valueOf(s.charAt(j)) ,                  map.get(String.valueOf(s.charAt(j)))+1 );
+            if(comp.length() > 1){
+                if( comp.indexOf(s.charAt(i)) == -1 ){
+
+                    if(map.containsKey(comp)){
+                        map.put(comp ,map.get(comp) + 1 );
+                    }
+                    else{
+                        map.put(comp ,1 );
+                    }
+                    comp = "";
                 }
                 else{
-                    map.put( String.valueOf(s.charAt(j)) , 1);
+                    comp += String.valueOf(s.charAt(i));
+                    map.put(comp ,1 );
                 }
-
+            }
+            else{
+                comp += String.valueOf(s.charAt(i));
 
             }
         }
+        int len = 0;
+        for(Map.Entry<String,Integer> entry:map.entrySet()){
+            if(entry.getValue() > len){
+                comp = entry.getKey();
+            }
 
-        System.out.println(comp);
-        System.out.println(map.size());
+        }
 
         return comp.length();
 
@@ -838,7 +800,8 @@ public class Algorithms {
     }
 
 
-    public String longestCommonPrefix(String[] strs) {
+    public String longestsequense(String[] strs) {
+        //get sequence any where
         //Input: strs = ["flower","flow","flight"]
         //Output: "fl"
         String output="";
@@ -905,5 +868,176 @@ public class Algorithms {
         System.out.println("output: "+output);
 
     }
+
+    public static String longestCommonPrefix(String[] a)
+    {
+        int size = a.length;
+
+        /* if size is 0, return empty string */
+        if (size == 0){
+            return "";
+        }
+        if (size == 1){
+            return a[0];
+        }
+
+        /* sort the array of strings */
+        Arrays.sort(a);
+        //Arrays.sort(a, Collections.reverseOrder());
+        /* find the minimum length from first and last string */
+        //int end = Math.min(a[0].length(), a[size-1].length());
+        int end =a[0].length();
+        /* find the common prefix between the first and
+           last string */
+        int i = 0;
+        while (i < end && a[0].charAt(i) == a[size-1].charAt(i) ){
+            i++;
+        }
+        String pre = a[0].substring(0, i);
+        return pre;
+    }
+
+    public boolean isValid(String s) {
+        //Input: s = "()[]{}"
+        //Output: true
+        Stack<Character> stack = new Stack();
+
+        if (s.length() % 2 != 0) return false;
+
+        for (char c : s.toCharArray()) {
+            if (c == '(' || c == '[' || c == '{') {
+                stack.push(c);
+            } else if (c == ')' && !stack.isEmpty() && stack.peek() == '(') {
+                stack.pop();
+            } else if (c == ']' && !stack.isEmpty() && stack.peek() == '[') {
+                stack.pop();
+            } else if (c == '}' && !stack.isEmpty() && stack.peek() == '{') {
+                stack.pop();
+            } else {
+                stack.push(c);
+            }
+        }
+        return stack.isEmpty();
+
+    }
+
+
+
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        /**
+         * Definition for singly-linked list.
+         * public class ListNode {
+         *     int val;
+         *     ListNode next;
+         *     ListNode() {}
+         *     ListNode(int val) { this.val = val; }
+         *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+         * }
+         */
+        //Input: list1 = [1,2,4], list2 = [1,3,4]
+        //Output: [1,1,2,3,4,4]
+
+
+        ListNode newNode=new ListNode(-500);
+        ListNode curr=newNode;
+
+        while(list1!=null || list2!=null)
+        {
+            if(list1==null)
+            {
+                curr.next=list2;
+                break;
+            }
+            if(list2==null)
+            {
+                curr.next=list1;
+                break;
+            }
+            if(list1.val<=list2.val)
+            {
+                curr.next=list1;
+                list1=list1.next;
+            }
+            else if(list2.val<list1.val)
+            {
+                curr.next=list2;
+                list2=list2.next;
+            }
+
+            curr=curr.next;
+        }
+        return newNode.next;
+
+
+    }
+
+    public int removeDuplicates(int[] nums) {
+
+        //Input: nums = [0,0,1,1,1,2,2,3,3,4]
+        //Output: 5, nums = [0,1,2,3,4,_,_,_,_,_]
+        //Explanation: Your function should return k = 5,
+        //with the first five elements of nums being 0, 1, 2, 3, and 4 respectively.
+        //It does not matter what you leave beyond the returned k (hence they are underscores).
+
+        int k = 0;
+        for(int i = 0 ; i < nums.length; i++){
+            if(k==0 || nums[k-1] != nums[i]){
+                nums[k] = nums[i];
+                k+=1;
+            }
+        }
+        return k;
+
+    }
+
+
+    public int removeElement(int[] nums, int val) {
+        //Input: nums = [3,2,2,3], val = 3
+        //Output: 2, nums = [2,2,_,_]
+        //Explanation: Your function should return k = 2, with the first two elements of nums being 2.
+        //It does not matter what you leave beyond the returned k (hence they are underscores).
+
+        int k = 0;
+        for(int i = 0 ; i < nums.length; i++){
+            if(nums[i] != val ){
+                nums[k] = nums[i];
+                k+=1;
+            }
+        }
+        return k;
+    }
+
+    public int strStr(String haystack, String needle) {
+
+        //Input: haystack = "hello", needle = "ll"
+        //Output: 2
+
+        //"mississippi"
+        //"issip"
+
+        return haystack.indexOf(needle);
+
+    }
+
+    public int searchInsert(int[] nums, int target) {
+
+        //Input: nums = [1,3,5,6], target = 2
+        //Output: 1
+        int index = -1;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i] >= target){
+                System.out.println(nums[i]);
+                index = i;
+                break;
+            }
+
+        }
+        if(index == -1){
+            index = nums.length;
+        }
+
+        return index;
+    }
+
 
 }
