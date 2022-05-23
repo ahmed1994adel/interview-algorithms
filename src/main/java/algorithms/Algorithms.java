@@ -1039,5 +1039,56 @@ public class Algorithms {
         return index;
     }
 
+    public static String StringChallenge(String str) {
+
+        // code goes here
+
+        String reverse = "";
+        for(int i=str.length()-1;i>=0;i--){
+            reverse += str.charAt(i);
+        }
+
+        if(str.equals(reverse)){
+            return "true";
+        }
+
+        return "false";
+
+    }
+
+    public static String SearchingChallenge(String str) {
+        // code goes here
+        // greates has reapeted
+        //Input: "Hello apple pie"
+        //Output: Hello
+        String[] oldStr = str.split("\\s+");
+
+        str = str.toLowerCase();
+        String[] arr = str.split("\\s+");
+
+        int count = 0;
+        String word = "-1";
+        int itr = 0;
+
+        for (String s :arr) {
+
+            char[] ch = s.toCharArray();
+            for (int a = 0; a < ch.length; a++) {
+                int countNew = 0;
+                for (int b = a + 1; b < ch.length; b++) {
+                    if (ch[a] == ch[b]){
+                        countNew += 1;
+                    }
+                }
+                if (countNew > count) {
+                    count = countNew;
+                    word = oldStr[itr];
+                    itr++;
+                }
+            }
+
+        }
+        return word;
+    }
 
 }
