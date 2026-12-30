@@ -20,6 +20,9 @@ public class Pyramids {
             }
             System.out.println();
         }
+
+        System.out.println("----------------------END----------------------");
+
         /**
          * * * * *
          * * * *
@@ -35,27 +38,27 @@ public class Pyramids {
             System.out.println();
         }
 
+        System.out.println("----------------------END----------------------");
+
         /**
-                 *
+                *
               * * *
             * * * * *
           * * * * * * *
         * * * * * * * * *
         */
-        int k = 0;
-
-        for (int i = 1; i <= rows; ++i, k = 0) {
-            for (int space = 1; space <= rows - i; ++space) {
+        for(int i = 1; i <= rows; i++) {
+            for(int space = 1; space <= rows - i; ++space) {
                 System.out.print("  ");
             }
 
-            while (k != 2 * i - 1) {
+            for (int j = 1; j <= (2 * i - 1); ++j) {
                 System.out.print("* ");
-                ++k;
             }
-
             System.out.println();
         }
+
+        System.out.println("----------------------END----------------------");
 
         /**
          * * * * * * * * *
@@ -69,14 +72,9 @@ public class Pyramids {
                 System.out.print("  ");
             }
 
-            for(int j=i; j <= 2 * i - 1; ++j) {
+            for (int j = 1; j <= (2 * i - 1); ++j) {
                 System.out.print("* ");
             }
-
-            for(int j = 0; j < i - 1; ++j) {
-                System.out.print("* ");
-            }
-
             System.out.println();
         }
     }
