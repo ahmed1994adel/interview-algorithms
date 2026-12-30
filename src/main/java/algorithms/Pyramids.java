@@ -83,7 +83,8 @@ public class Pyramids {
 
 
     public static void main(String[] args) {
-
+        Pyramids p = new Pyramids();
+        p.draw1();
     }
 
 }
